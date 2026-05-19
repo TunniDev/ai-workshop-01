@@ -3,6 +3,11 @@
 @tailwind utilities;
 
 body {
-  background: #ffffff;
+  background: #f7f8f5;
   color: #111827;
+}
+
+::selection {
+  background: #bbf7d0;
+  color: #10231f;
 }
