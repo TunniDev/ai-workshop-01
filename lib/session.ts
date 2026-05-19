@@ -50,6 +50,24 @@ export function setSessionCookie(
   );
 }
 
+export function clearSessionCookie(response: NextResponse) {
+  response.cookies.set(SESSION_COOKIE_NAME, "", {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    maxAge: 0,
+    path: "/",
+  });
+}
+
+export async function deleteSessionByToken(token: string) {
+  const tokenHash = hashSessionToken(token);
+
+  await prisma.session.deleteMany({
+    where: { tokenHash },
+  });
+}
+
 export async function getCurrentUser() {
   const cookieStore = await cookies();
   const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
